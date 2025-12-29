@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Anatolia-128 Akış Şemaları</title>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true });
+    </script>
+    <style>
+        body { font-family: sans-serif; padding: 20px; text-align: center; }
+        .diagram-container { margin-bottom: 50px; border: 1px solid #ccc; padding: 20px; border-radius: 10px; display: inline-block; }
+        h2 { color: #333; }
+    </style>
+</head>
+<body>
+    <h1>Anatolia-128 Şifreleme Algoritması</h1>
+    <p>Bu dosyayı tarayıcıda açarak şemaları görebilir ve ekran görüntüsü alabilirsiniz.</p>
+
+    <div class="diagram-container">
+        <h2>Şifreleme (Encryption) Akış Şeması</h2>
+        <pre class="mermaid">
+graph TD
+    Start([Başlat]) --> Input[Girdi: 128-bit Blok P & 128-bit Anahtar K]
+    Input --> S1[Adım 1: XOR İşlemi<br/>Initial Key Mixing]
+    S1 --> S2[Adım 2: İkame / Substitution<br/>Her bayta +7 ekle mod 256]
+    S2 --> S3[Adım 3: Permütasyon / Yer Değiştirme<br/>Bloku Ters Çevir ve İkiye Bölüp Yer Değiştir]
+    S3 --> S4[Adım 4: Son XOR<br/>Final Key Mixing]
+    S4 --> End([Şifreli Metin C])
+
+    style Start fill:#f9f,stroke:#333
+    style End fill:#f9f,stroke:#333
+    style S1 fill:#fff,stroke:#333
+    style S2 fill:#dfd,stroke:#333
+    style S3 fill:#ffd,stroke:#333
+    style S4 fill:#fff,stroke:#333
+        </pre>
+    </div>
+
+    <br>
+
+    <div class="diagram-container">
+        <h2>Deşifreleme (Decryption) Akış Şeması</h2>
+        <pre class="mermaid">
+graph TD
+    Start([Başlat]) --> Input[Girdi: 128-bit Şifreli Metin C & Anahtar K]
+    Input --> S1[Adım 1: XOR İşlemi<br/>Inverse Final Mixing]
+    S1 --> S2[Adım 2: Ters Permütasyon<br/>Swap ve Ters Çevirme]
+    S2 --> S3[Adım 3: Ters İkame / Inverse Sub<br/>Her bayttan 7 çıkar mod 256]
+    S3 --> S4[Adım 4: Son XOR<br/>Inverse Initial Mixing]
+    S4 --> End([Düz Metin P])
+
+    style Start fill:#f9f,stroke:#333
+    style End fill:#f9f,stroke:#333
+    style S1 fill:#fff,stroke:#333
+    style S2 fill:#ffd,stroke:#333
+    style S3 fill:#dfd,stroke:#333
+    style S4 fill:#fff,stroke:#333
+        </pre>
+    </div>
+</body>
+</html>
